@@ -1,6 +1,6 @@
 # API Escolar — Gestão acadêmica e práticas de DevOps
 
-API REST para cadastrar alunos e cursos, registrar matrículas e consultar os vínculos entre eles. Marco Caparra desenvolveu o projeto durante a Imersão DevOps da Alura e do Google Cloud para praticar a execução local, a construção de imagens Docker e a implantação no Cloud Run.
+Criei esta API REST para cadastrar alunos e cursos, registrar matrículas e consultar os vínculos entre eles. Durante a Imersão DevOps da Alura e do Google Cloud, pratiquei a execução local da API, a criação de imagens Docker e a implantação no Cloud Run.
 
 ## Demonstração e histórico
 
