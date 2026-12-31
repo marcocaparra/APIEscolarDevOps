@@ -1,91 +1,80 @@
-# Imersão DevOps - Alura Google Cloud
+# API Escolar — Gestão acadêmica e práticas de DevOps
 
-Este projeto é uma API desenvolvida com FastAPI para gerenciar alunos, cursos e matrículas em uma instituição de ensino.
+API REST para cadastrar alunos e cursos, registrar matrículas e consultar os vínculos entre eles. Marco Caparra desenvolveu o projeto durante a Imersão DevOps da Alura e do Google Cloud para praticar a execução local, a construção de imagens Docker e a implantação no Cloud Run.
 
-## 📸 Preview da Minha Aplicação no Projeto
+## Demonstração e histórico
 
-Durante a imersão, eu (Marco Caparra) fiz dois posts dentro do meu LinkedIn, mostrando imagens e contando cada detalhe sobre
-o projeto, aulas e experiências. E abaixo desta mensagem estão os links pros dois posts!
+- [Aulas 1 e 2 no LinkedIn](https://www.linkedin.com/posts/marco-caparra-b20b5a333_devops-docker-github-activity-7346330101766098944-jGux?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFP_ksgBN6ccTjfnbT5DTD4IIRQLNzkZoUoD)
+- [Aula 3 no LinkedIn](https://www.linkedin.com/posts/marco-caparra-b20b5a333_ontem-dando-continuidade-%C3%A0-minha-jornada-activity-7346881469547499520-xff0?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFP_ksgBN6ccTjfnbT5DTD4IIRQLNzkZoUo)
+- [Relato da implantação no Google Cloud Run](api-gcloud.md)
 
-> 👀 **Post 1**: [Clique aqui para acessar o post da aula 1 e 2](https://www.linkedin.com/posts/marco-caparra-b20b5a333_devops-docker-github-activity-7346330101766098944-jGux?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFP_ksgBN6ccTjfnbT5DTD4IIRQLNzkZoUoD)  
-> 📺 **Post 2**: [Clique aqui para acessar o post da aula 3 (última)](https://www.linkedin.com/posts/marco-caparra-b20b5a333_ontem-dando-continuidade-%C3%A0-minha-jornada-activity-7346881469547499520-xff0?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFP_ksgBN6ccTjfnbT5DTD4IIRQLNzkZoUo)  
+O relato registra a implantação durante a imersão. O endereço de documentação retornou HTTP 500 na última consulta. Para explorar as rotas, use a instância local.
 
-## Pré-requisitos
+## Como a API funciona
 
-- [Python 3.10 ou superior instalado](https://www.python.org/downloads/)
-- [Git](https://git-scm.com/downloads)
-- [Docker](https://www.docker.com/get-started/)
+O [app.py](app.py) registra os roteadores do FastAPI e cria as tabelas ausentes em `escola.db`. O [Pydantic](schemas.py) valida as entradas e define as respostas. O SQLAlchemy gerencia as [sessões SQLite](database.py) e os [relacionamentos](models.py) entre alunos, cursos e matrículas.
 
-## Passos para subir o projeto
+| Recurso | Operações disponíveis |
+| --- | --- |
+| [Alunos](routers/alunos.py) | `GET` e `POST` em `/alunos`. Consulta, atualização e exclusão por ID em `/alunos/{aluno_id}`. Busca por nome ou e-mail em `/alunos/nome/{nome_aluno}` e `/alunos/email/{email_aluno}`. |
+| [Cursos](routers/cursos.py) | `GET` e `POST` em `/cursos`. Consulta e atualização por código com `GET` e `PUT` em `/cursos/{codigo_curso}`. |
+| [Matrículas](routers/matriculas.py) | `POST /matriculas` vincula um aluno a um curso. `GET /matriculas/aluno/{nome_aluno}` usa o primeiro aluno cujo nome contém o trecho pesquisado. `GET /matriculas/curso/{codigo_curso}` lista os alunos do curso. |
 
-1. **Faça o download do repositório:**
-   [Clique aqui para realizar o download](https://github.com/guilhermeonrails/imersao-devops/archive/refs/heads/main.zip)
+## Execução local
 
-2. **Crie um ambiente virtual:**
-   ```sh
-   python3 -m venv ./venv
-   ```
+Com Git instalado, clone o projeto e entre na pasta:
 
-3. **Ative o ambiente virtual:**
-   - No Linux/Mac:
-     ```sh
-     source venv/bin/activate
-     ```
-   - No Windows, abra um terminal no modo administrador e execute o comando:
-   ```sh
-   Set-ExecutionPolicy RemoteSigned
-   ```
+```bash
+git clone https://github.com/marcocaparra/APIEscolarDevOps.git
+cd APIEscolarDevOps
+```
 
-     ```sh
-     venv\Scripts\activate
-     ```
+Para testar com um banco vazio, copie apenas `app.py`, `database.py`, `models.py`, `schemas.py`, `requirements.txt` e a pasta `routers/` para uma pasta nova. Execute os comandos abaixo nessa pasta. O SQLite cria o banco ao lado de `database.py`. Se o arquivo já existir, a API reutiliza os dados.
 
-4. **Instale as dependências:**
-   ```sh
-   pip install -r requirements.txt
-   ```
+### Python 3.13
 
-5. **Execute a aplicação:**
-   ```sh
-   uvicorn app:app --reload
-   ```
+Crie o ambiente virtual e instale as [dependências](requirements.txt). No Windows, use o PowerShell:
 
-6. **Acesse a documentação interativa:**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app:app --reload
+```
 
-   Abra o navegador e acesse:  
-   [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+No Linux ou macOS:
 
-   Aqui você pode testar todos os endpoints da API de forma interativa.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn app:app --reload
+```
 
-## Passos para subir o projeto com Docker
+### Docker Compose
 
-Com o Docker e o Docker Compose instalados, você pode subir a aplicação com um único comando.
+Como alternativa, copie também o [Dockerfile](Dockerfile), o [docker-compose.yml](docker-compose.yml) e o `.dockerignore` para a pasta de teste. Execute com Docker e Compose disponíveis:
 
-1. **Construa a imagem e suba o contêiner:**
-   ```sh
-   docker-compose up --build
-   ```
+```bash
+docker compose up --build
+```
 
-2. **Acesse a documentação interativa:**
-   Abra o navegador e acesse:  
-   [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+O Compose monta a pasta de trabalho em `/app`. As alterações no banco persistem nessa pasta. Para encerrar, pressione Ctrl+C e execute `docker compose down`.
 
----
+## Validação manual
 
-## Estrutura do Projeto
+Abra o [Swagger UI](http://127.0.0.1:8000/docs) com a API em execução. Use dados fictícios em um banco novo.
 
-- `app.py`: Arquivo principal da aplicação FastAPI.
-- `models.py`: Modelos do banco de dados (SQLAlchemy).
-- `schemas.py`: Schemas de validação (Pydantic).
-- `database.py`: Configuração do banco de dados SQLite.
-- `routers/`: Diretório com os arquivos de rotas (alunos, cursos, matrículas).
-- `requirements.txt`: Lista de dependências do projeto.
-- `Dockerfile`: Define a imagem Docker para a aplicação.
-- `docker-compose.yml`: Orquestra o contêiner da aplicação.
+1. Em `POST /alunos`, envie `{"nome":"Teste","email":"teste@example.com","telefone":"0000"}`.
+2. Em `POST /cursos`, envie `{"nome":"Curso","codigo":"C01","descricao":"Teste"}`.
+3. Em `POST /matriculas`, envie `{"aluno_id":1,"curso_id":1}` para os primeiros registros do banco novo. A resposta esperada é HTTP 201.
+4. Consulte `GET /matriculas/aluno/Teste` e `GET /matriculas/curso/C01`. Confira se o curso e o aluno aparecem nas respectivas respostas.
 
----
+As respostas de alunos e cursos omitem os IDs exigidos pela matrícula. Para confirmar os identificadores no banco de teste, execute estas consultas em um cliente SQLite:
 
-- O banco de dados SQLite será criado automaticamente como `escola.db` na primeira execução.
-- Para reiniciar o banco, basta apagar o arquivo `escola.db` (isso apagará todos os dados).
+```sql
+SELECT id, nome FROM alunos;
+SELECT id, codigo FROM cursos;
+```
 
----
+## Integração contínua
+
+O [workflow do GitHub Actions](.github/workflows/docker-image.yml) constrói a imagem Docker em pushes para `main` e pull requests destinados a essa branch. A publicação no Google Cloud foi uma etapa separada da imersão. O projeto não inclui testes automatizados.
