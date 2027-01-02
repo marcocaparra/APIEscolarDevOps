@@ -15,3 +15,7 @@ O deploy no Google Cloud, que antes parecia um bicho de sete cabeças, revelou-s
 4.  **Acesso Público:** Durante o deploy, configuramos a opção de "unauthenticated invocations" (`--allow-unauthenticated`) para que a API pudesse ser acessada publicamente através de uma URL gerada automaticamente pelo Cloud Run.
 
 Esta etapa final da imersão consolidou todo o aprendizado sobre a importância da conteinerização, da automação de CI/CD e da praticidade da nuvem. É incrível ver como, com as ferramentas certas, podemos levar nossos projetos do código à produção de forma eficiente e confiável.
+
+## Limites da demonstração
+
+A configuração pública acima descreve o exercício original. Para novos testes no Cloud Run, mantenha o acesso restrito e use somente dados fictícios. O SQLite da imagem é criado na inicialização e os registros locais podem desaparecer quando a instância é encerrada. Mantenha credenciais fora do contexto de construção da imagem.

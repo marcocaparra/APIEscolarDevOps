@@ -1,2 +1,9 @@
-venv
-__pycache__
+# Somente dependências e código de execução
+**
+!requirements.txt
+!app.py
+!database.py
+!models.py
+!schemas.py
+!routers/
+!routers/*.py

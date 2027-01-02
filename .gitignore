@@ -174,3 +174,20 @@ poetry.toml
 pyrightconfig.json
 
 # End of https://www.toptal.com/developers/gitignore/api/python
+
+# Dados locais e arquivos auxiliares do SQLite
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+*.bak
+*.sql
+.env.*
+!.env.example
+*.pem
+*.key
+*-credentials.json
+*service-account*.json
+application_default_credentials.json

@@ -29,7 +29,7 @@ git clone https://github.com/marcocaparra/APIEscolarDevOps.git
 cd APIEscolarDevOps
 ```
 
-Para testar com um banco vazio, copie apenas `app.py`, `database.py`, `models.py`, `schemas.py`, `requirements.txt` e a pasta `routers/` para uma pasta nova. Execute os comandos abaixo nessa pasta. O SQLite cria o banco ao lado de `database.py`. Se o arquivo já existir, a API reutiliza os dados.
+Uso apenas dados fictícios nesta demonstração sem autenticação. A API cria `escola.db` automaticamente na primeira execução e reutiliza o arquivo nas seguintes. O Git e a imagem Docker excluem o banco. Para testar com uma base vazia, use uma nova cópia do repositório em outra pasta.
 
 ### Python 3.13
 
@@ -51,7 +51,7 @@ python3 -m venv .venv
 
 ### Docker Compose
 
-Como alternativa, copie também o [Dockerfile](Dockerfile), o [docker-compose.yml](docker-compose.yml) e o `.dockerignore` para a pasta de teste. Execute com Docker e Compose disponíveis:
+Na raiz do projeto, o [Compose](docker-compose.yml) publica a porta 8000 apenas em `127.0.0.1`. Execute com Docker e Compose disponíveis:
 
 ```bash
 docker compose up --build

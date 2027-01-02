@@ -5,6 +5,6 @@ services:
     build: .
     container_name: api_escola
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - .:/app
